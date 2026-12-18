@@ -1,0 +1,621 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SUARA · Challenge a theme</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1230px;padding:0 4% 55px;background:#f6f4ec;color:#153d39;font:16px/1.55 system-ui;overflow-wrap:anywhere}h1,h2,h3,blockquote{font:normal 32px/1.13 Georgia;margin:12px 0}h1{font-size:clamp(36px,5vw,66px);letter-spacing:-.035em}h3,blockquote{font-size:23px}blockquote{border-left:3px solid #dea237;padding-left:15px}header,nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}header{justify-content:space-between}strong{letter-spacing:4px;font-size:24px}small,label{font-size:14px}aside,article,details{padding:20px;background:white;border-radius:14px;border:1px solid #d3ddd7;margin:12px 0;min-width:0}aside{padding:4%;background:#103e3a;color:#fff;border:none}aside p{max-width:660px}aside small{color:#cdf591;letter-spacing:2px}button,select,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #b1c6bd;padding:9px 13px;border-radius:9px;max-width:100%}button,summary,select{cursor:pointer}button:hover,.on{background:#155951;color:white}button:disabled{opacity:.5;cursor:default}aside button,.lime{background:#d5fa97;color:#103e3a}a{color:#056459;font-weight:600}nav button{background:none;border:0}summary,b{font-weight:650}em{display:inline-block;background:#e1f2ed;font:14px system-ui;padding:5px 8px;margin:2px;border-radius:6px}.warn{background:#ffedcf;padding:10px 14px;border-radius:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px}.grid article{margin:0}table{border-collapse:collapse;width:100%}td,th{text-align:center;padding:6px;border-bottom:1px solid #dde6dc}th:first-child{text-align:left}td button{width:100%;padding:6px;border:none}dialog{width:min(680px,96%);border:0;border-radius:16px;color:inherit}dialog::backdrop{background:#072925aa}textarea{width:100%}footer{margin-top:30px}hr{border:0;border-top:1px solid #d3ddd7}details p{max-width:74ch}button:focus-visible,a:focus-visible{outline:3px solid #df7924}@media(max-width:580px){body{font-size:15px}article{padding:12px}th,td{font-size:13px;padding:3px}nav{gap:1px}nav button{padding:7px}}@media print{button,nav,header,footer{display:none}article{break-inside:avoid}}
+aside button{margin:4px 6px 4px 0}aside h1{font-size:clamp(2.2rem,5vw,4.1rem)}select{appearance:none;padding-right:32px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23153d39' stroke-width='2'/%3E%3C/svg%3E") right 10px center/12px no-repeat}nav{gap:3px}nav button{font-size:15px}td button{min-width:30px}dialog{max-height:85dvh} @media(max-width:550px){th,td{font-size:14px}nav button{font-size:14px}h2{font-size:1.65rem}select{width:100%}}</style>
+<header><strong>◖◗ SUARA</strong><small>IKA FATIA RAHMA &nbsp; / &nbsp; INDEPENDENT PROTOTYPE &nbsp; / &nbsp; 03</small></header>
+<nav id="nav"></nav><div id="notice" role="status"></div><main id="main"></main>
+<template id="cases"><details id=folio open><summary>Research portfolio · Ika Fatia Rahma</summary><h2>From interviews to public decisions</h2><p><b>60 Decibels</b> · Interviewed 25+ respondents per project. Added thematic codes when the existing categories missed a response. That experience informs the option to leave a record unclassified.</p><p><b>Whisper Media</b> · Maintained 200+ participant profiles through tagging and validation. SUARA separates the initial suggestion from the review decision.</p><p><b>Telkom Indonesia</b> · Reviewed digital policy across 12+ cities and mapped stakeholder interest against budget readiness. The comparison above applies the same principle of looking for distinctions within a group.</p><p><b>Yamada Consulting & Spire</b> · Maintained dated, sourced market records across 15+ engagements. Each archive item links back to its regional wiki.</p></details></template>
+<footer><hr><small>Independent, AI-assisted portfolio study · No BASAibu or Mozilla affiliation. No live wiki edits. Review notes stay on this device unless exported. Avoid personal details.</small></footer>
+<dialog id="modal"></dialog>
+<script>
+const data=[
+ {
+  "id": 1,
+  "region": "Bali",
+  "url": "https://dictionary.basabali.org/WikithonResponse%3AHow_to_reduce_waste_at_traditional_ceremonies?setlang=id",
+  "language": "English",
+  "level": "D",
+  "caption": "Canang after ceremonies",
+  "problem": "Organic residue",
+  "response": "",
+  "party": "",
+  "context": "Ceremonies",
+  "question": "Which materials are left and who handles them?",
+  "baseline": "Unmatched",
+  "matches": [
+   [
+    "Waste",
+    "waste"
+   ],
+   [
+    "Ritual context",
+    "ceremonial"
+   ]
+  ],
+  "note": "Residue from ceremonial offerings contributes to the organic waste stream."
+ },
+ {
+  "id": 2,
+  "region": "Kalimantan",
+  "url": "https://basaibukalimantan.org/WikithonResponse%3AReduce_burning_of_waste",
+  "language": "English",
+  "level": "D",
+  "caption": "Burning at home",
+  "problem": "Household burning",
+  "response": "",
+  "party": "",
+  "context": "Home",
+  "question": "Does the writer propose an alternative?",
+  "baseline": "Waste & disposal",
+  "matches": [
+   [
+    "Waste",
+    "rubbish"
+   ],
+   [
+    "Burning",
+    "burning"
+   ]
+  ],
+  "note": "Households burn discarded materials."
+ },
+ {
+  "id": 3,
+  "region": "Sulsel",
+  "url": "https://basasulselwiki.org/WikithonResponse%3AGarbage_in_the_boarding_house_environment",
+  "language": "English",
+  "level": "D",
+  "caption": "Separating used bottles",
+  "problem": "",
+  "response": "Wash and separate plastic and bottles",
+  "party": "",
+  "context": "",
+  "question": "Who organises collection after sorting?",
+  "baseline": "Unmatched",
+  "matches": [
+   [
+    "Sorting",
+    "separately"
+   ]
+  ],
+  "note": "Used packaging is cleaned and sorted by material."
+ },
+ {
+  "id": 4,
+  "region": "Bali",
+  "url": "https://dictionary.basabali.org/WikithonResponse%3AReduce_waste_when_you_finish_praying",
+  "language": "English",
+  "level": "D",
+  "caption": "Compost from religious waste",
+  "problem": "Religious waste",
+  "response": "Compost waste from religious activities",
+  "party": "",
+  "context": "",
+  "question": "Which materials can be composted safely here?",
+  "baseline": "Unmatched",
+  "matches": [
+   [
+    "Waste",
+    "waste"
+   ],
+   [
+    "Composting",
+    "compost"
+   ],
+   [
+    "Ritual context",
+    "religious"
+   ]
+  ],
+  "note": "Organic material from worship could become compost."
+ },
+ {
+  "id": 5,
+  "region": "Kalimantan",
+  "url": "https://basaibukalimantan.org/WikithonResponse%3AAwareness_in_caring_for_the_environment",
+  "language": "English",
+  "level": "D",
+  "caption": "Public disposal facilities",
+  "problem": "",
+  "response": "Provide disposal facilities",
+  "party": "Government",
+  "context": "",
+  "question": "Which level of government and which location?",
+  "baseline": "Unmatched",
+  "matches": [
+   [
+    "Waste",
+    "garbage"
+   ],
+   [
+    "Facilities",
+    "facilities"
+   ]
+  ],
+  "note": "The writer calls on government to provide places to dispose of waste."
+ },
+ {
+  "id": 6,
+  "region": "Bali",
+  "url": "https://dictionary.basabali.org/WikithonResponse%3ACara_mengatasi_sampah?setlang=ban",
+  "language": "Indonesian",
+  "level": "D",
+  "caption": "Sorting waste",
+  "problem": "",
+  "response": "Separate organic and inorganic waste",
+  "party": "",
+  "context": "",
+  "question": "Who is expected to sort the material?",
+  "baseline": "Waste & disposal",
+  "matches": [
+   [
+    "Waste",
+    "sampah"
+   ],
+   [
+    "Sorting",
+    "pilah"
+   ]
+  ],
+  "note": "Split discards into organic and inorganic groups."
+ },
+ {
+  "id": 7,
+  "region": "Bali",
+  "url": "https://dictionary.basabali.org/WikithonResponse%3AKeeping_Bali_clean_and_sustainable",
+  "language": "Balinese",
+  "level": "D",
+  "caption": "Luu in context",
+  "problem": "",
+  "response": "",
+  "party": "",
+  "context": "Aktivitas Keagamaan",
+  "question": "Would a Balinese speaker use this label for luu here?",
+  "baseline": "Waste & disposal",
+  "matches": [
+   [
+    "Waste",
+    "luu"
+   ],
+   [
+    "Ritual context",
+    "keagamaan"
+   ]
+  ],
+  "note": "A Balinese passage connects reduction of luu with religious activity."
+ },
+ {
+  "id": 8,
+  "region": "Bali",
+  "url": "https://dictionary.basabali.org/WikithonResponse%3AAI_users_with_Balinese_literacy?setlang=id",
+  "language": "Unknown",
+  "level": "F",
+  "caption": "Unconfirmed source",
+  "problem": "",
+  "response": "",
+  "party": "",
+  "context": "",
+  "question": "Can the original page and revision be located?",
+  "baseline": "Unmatched",
+  "matches": [],
+  "note": "Excluded"
+ },
+ {
+  "id": 9,
+  "region": "Sulsel",
+  "url": "https://basasulselwiki.org/WikithonResponse%3ACreating_a_Safe_and_Inclusive_School_Environment?setlang=id",
+  "language": "English",
+  "level": "D",
+  "caption": "Caring Friends",
+  "problem": "",
+  "response": "Create a peer support and reporting programme",
+  "party": "Schools",
+  "context": "School",
+  "question": "Who receives reports confidentially?",
+  "population": "Students",
+  "baseline": "Unmatched",
+  "matches": [
+   [
+    "Peer support",
+    "support one another"
+   ],
+   [
+    "Education",
+    "schools"
+   ]
+  ],
+  "note": "A school programme would let students help one another and report incidents."
+ },
+ {
+  "id": 10,
+  "region": "Sulsel",
+  "url": "https://basasulselwiki.org/WikithonResponse%3ASchool_Should_Be_Safe%3A_Stopping_Violence_Against_Children?setlang=id",
+  "language": "English",
+  "level": "D",
+  "caption": "Rules and violence",
+  "problem": "School violence linked by writer to uneven enforcement",
+  "response": "",
+  "context": "Schools",
+  "question": "Does the proposal specify a reporting mechanism?",
+  "population": "Children",
+  "baseline": "Unmatched",
+  "matches": [
+   [
+    "Violence",
+    "violence"
+   ],
+   [
+    "Education",
+    "schools"
+   ]
+  ],
+  "note": "The author links violence at school to unequal treatment and inconsistent rules."
+ },
+ {
+  "id": 11,
+  "region": "Sulsel",
+  "url": "https://basasulselwiki.org/WikithonResponse%3ACreating_Safe_Schools_Without_Violence?setlang=id",
+  "language": "Indonesian",
+  "level": "D",
+  "caption": "Violence in conflict",
+  "problem": "Violence as a way of resolving conflict",
+  "response": "",
+  "context": "Conflict",
+  "question": "What context does the previous sentence provide?",
+  "population": "Pelaku",
+  "baseline": "Unmatched",
+  "matches": [
+   [
+    "Violence",
+    "kekerasan"
+   ]
+  ],
+  "note": "Aggressors can come to treat violence as a routine way to settle conflict."
+ },
+ {
+  "id": 12,
+  "region": "Bali",
+  "url": "https://dictionary.basabali.org/WikithonResponse%3ASpeech_Summary%3A_Wikithon_as_a_Digital_Learning_Hub?setlang=ban",
+  "language": "English",
+  "level": "D",
+  "caption": "Aguron-guron online",
+  "problem": "",
+  "response": "Revitalise Aguron-guron through Wikithon",
+  "party": "",
+  "context": "Digital learning",
+  "question": "What would a teacher or learner want retained?",
+  "baseline": "Digital practices",
+  "matches": [
+   [
+    "Education",
+    "teacher"
+   ],
+   [
+    "Digital tools",
+    "digital"
+   ],
+   [
+    "Digital tools",
+    "wikithon"
+   ]
+  ],
+  "note": "Wikithon could bring a teacher–learner tradition into digital learning."
+ },
+ {
+  "id": 13,
+  "region": "Kalimantan",
+  "url": "https://basaibukalimantan.org/MiniWikithonResponse%3AMeulah_kompetisi",
+  "language": "English",
+  "level": "D",
+  "caption": "Banjar competition",
+  "problem": "",
+  "response": "Hold a Banjar language competition",
+  "party": "School",
+  "context": "School",
+  "question": "Who decides the rules for acceptable language use?",
+  "baseline": "Language use",
+  "matches": [
+   [
+    "Education",
+    "school"
+   ],
+   [
+    "Language practice",
+    "banjar language"
+   ]
+  ],
+  "note": "A school could organise a contest in Banjar."
+ },
+ {
+  "id": 14,
+  "region": "Kalimantan",
+  "url": "https://basaibukalimantan.org/WikithonResponse%3ALearning_to_speak_the_Banjar_language_properly_and_correctly",
+  "language": "English",
+  "level": "D",
+  "caption": "Everyday Banjar",
+  "problem": "",
+  "response": "Practise Banjar in conversation",
+  "party": "",
+  "context": "Daily conversation",
+  "question": "Where is practice most welcome?",
+  "baseline": "Language use",
+  "matches": [
+   [
+    "Language practice",
+    "practicing banjar"
+   ]
+  ],
+  "note": "Make speaking Banjar part of everyday conversation."
+ },
+ {
+  "id": 15,
+  "region": "Kalimantan",
+  "url": "https://basaibukalimantan.org/MiniWikithonResponse%3AMerawat_Bahasa_Banjar_di_Kalangan_Pemuda_Pelaihari",
+  "language": "English",
+  "level": "D",
+  "caption": "Language in Pelaihari",
+  "problem": "Writer perceives reduced use",
+  "response": "",
+  "context": "Pelaihari",
+  "question": "How do young speakers describe their own usage?",
+  "population": "Young people",
+  "baseline": "Language use",
+  "matches": [
+   [
+    "Language practice",
+    "banjar language"
+   ]
+  ],
+  "note": "The writer notices declining use of Banjar among young people around Pelaihari."
+ },
+ {
+  "id": 16,
+  "region": "Sulsel",
+  "url": "https://basasulselwiki.org/WikithonResponse%3ADormitory_waste?setlang=id",
+  "language": "English",
+  "level": "D",
+  "caption": "Bins near boarding areas",
+  "problem": "Limited sorting and disposal facilities",
+  "response": "",
+  "party": "",
+  "context": "Boarding areas",
+  "question": "Are facilities missing or difficult to reach?",
+  "baseline": "Unmatched",
+  "matches": [
+   [
+    "Waste",
+    "waste"
+   ],
+   [
+    "Sorting",
+    "separate"
+   ],
+   [
+    "Sorting",
+    "separation"
+   ],
+   [
+    "Facilities",
+    "facilities"
+   ],
+   [
+    "Facilities",
+    "bins"
+   ]
+  ],
+  "note": "People near rented rooms have limited access to sorting and disposal facilities."
+ },
+ {
+  "id": 17,
+  "region": "Sulsel",
+  "url": "https://basasulselwiki.org/WikithonResponse%3AThe_Trash_We_Forgot",
+  "language": "English",
+  "level": "D",
+  "caption": "Litter in rivers and streets",
+  "problem": "Careless disposal",
+  "response": "",
+  "party": "",
+  "context": "Streets, rivers and yards",
+  "question": "Would each setting need a different response?",
+  "baseline": "Unmatched",
+  "matches": [
+   [
+    "Waste",
+    "trash"
+   ]
+  ],
+  "note": "Litter appears in public spaces, waterways and residential areas."
+ },
+ {
+  "id": 18,
+  "region": "Sulsel",
+  "url": "https://basasulselwiki.org/WikithonResponse%3APengelolaan_sampah_dilingkungan?setlang=id",
+  "language": "Uncertain",
+  "level": "D",
+  "caption": "Plastic breakdown",
+  "problem": "Difficulty breaking down plastic",
+  "response": "",
+  "party": "",
+  "context": "",
+  "question": "Which language does the contributor identify here?",
+  "baseline": "Waste & disposal",
+  "matches": [
+   [
+    "Waste",
+    "sampah"
+   ]
+  ],
+  "note": "Plastic persists because it breaks down slowly."
+ },
+ {
+  "id": 19,
+  "region": "Bali",
+  "url": "https://dictionary.basabali.org/WikithonResponse%3APenggunaan_AI_untuk_Meningkatkan_Literasi_Bahasa_Bali.?setlang=ban",
+  "language": "English",
+  "level": "D",
+  "caption": "AI and Balinese literacy",
+  "problem": "",
+  "response": "Consider AI for literacy",
+  "party": "",
+  "context": "Balinese literacy",
+  "question": "Which skills would learners want to practise?",
+  "baseline": "Digital practices",
+  "matches": [
+   [
+    "Language practice",
+    "balinese literacy"
+   ],
+   [
+    "Digital tools",
+    "ai"
+   ]
+  ],
+  "note": "AI might help people develop literacy in Balinese."
+ },
+ {
+  "id": 20,
+  "region": "Kalimantan",
+  "url": "https://basaibukalimantan.org/MiniWikithonResponse%3ABahasa_daerah",
+  "language": "Banjar",
+  "level": "D",
+  "caption": "Bahasa daerah at school",
+  "problem": "",
+  "response": "Possible support for local language lessons",
+  "party": "",
+  "context": "Sakulah",
+  "question": "Does the writer endorse existing lessons or request new ones?",
+  "baseline": "Unmatched",
+  "matches": [
+   [
+    "Education",
+    "sakulah"
+   ],
+   [
+    "Language practice",
+    "bahasa daerah"
+   ]
+  ],
+  "note": "The writer appears to support teaching local languages at school."
+ }
+], rules={
+"Waste":["waste","rubbish","garbage","sampah","trash","luu"],
+"Sorting":["separate","separately","separation","pilah"],
+"Facilities":["facilities","bins"],
+"Burning":["burning"],
+"Composting":["compost"],
+"Ritual context":["religious","ceremonial","keagamaan"],
+"Violence":["violence","kekerasan"],
+"Peer support":["support one another"],
+"Education":["school","schools","teacher","sakulah"],
+"Language practice":["banjar language","practicing banjar","bahasa daerah","balinese literacy"],
+"Digital tools":["ai","digital","wikithon"]
+}
+, baseline={"Waste & disposal": "sampah|rubbish|sajen|luu|sisa makanan|sampiyan", "Digital practices": "\\bAI\\b|Aguron", "School safety": "perundungan|aturan|ejekan", "Language use": "banjar"};
+const plan={
+  "budget":[["Speaker and youth contributor fees",8000],["Workshops, facilitation and access",4000],["MediaWiki development and pilot hosting",6000],["Accessibility and privacy testing",3000],["Staff training and documentation",2500],["Contingency",1500]],
+  "languages":["Balinese","Banjar"],
+  "perLanguage":30,
+  "readers":2,
+  "ai":"AI assisted with finding sources, selecting excerpts, writing editorial summaries, designing labels, generating code and running tests. The summaries are provisional. No contributor or local speaker has verified them."
+}
+;
+const $=x=>document.getElementById(x), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), uniq=a=>[...new Set(a)], tags=Object.keys(rules), regions=uniq(data.map(r=>r.region)), sample=data.filter(r=>r.level==='D'&&r.note), get=id=>data.find(r=>r.id===id)
+const tabs=['Priority map','Explore','Compare','Review log','Methods','Builder','Paired reading','Pilot plan'], roles=['Contributor','Language reviewer','Staff','Jury','Observer'], actions=['Agree','Partially agree','Disagree','Add category','Suggest new term','Correct translation','Explain local term','Missing context','Unsupported claim','Request second review','Insufficient evidence'],key='suara-public-03'
+const opt=a=>a.map(t=>'<option>'+esc(t)+'</option>').join(''), btn=(s,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+esc(s)+'</button>', chips=a=>a.map(t=>'<em>'+esc(t)+'</em>').join('')||'<em>Unclassified</em>'
+function classify(s){
+ let text=s.normalize('NFC').toLowerCase(),hits=[]
+ for(let [t,words] of Object.entries(rules))for(let w of words)if(new RegExp('(?<![\\p{L}\\p{N}])'+w+'(?![\\p{L}\\p{N}])','u').test(text))hits.push([t,w])
+ return hits
+}
+function old(s){return Object.keys(baseline).find(t=>new RegExp(baseline[t],'i').test(s))||'Unmatched'}
+const initial=r=>uniq(r.matches.map(h=>h[0])), historyFor=id=>log.filter(a=>a.id===id),last=r=>historyFor(r.id).at(-1), current=r=>last(r)?.after??initial(r),active=r=>last(r)?.state??'Unreviewed'
+let tab=0,chosen=[4,5,16],log=[],storeOK=true
+function validate(o){
+ if(o?.schema!==key||!Array.isArray(o.events)||o.events.length>5000)throw Error()
+ let known=new Map()
+ return o.events.map(e=>{
+ let r=get(e.id)
+ if(!r||!sample.includes(r)||!roles.includes(e.role)||!actions.concat('Undo').includes(e.action)||typeof e.reason!=='string'||!e.reason.trim()||e.reason.length>500||typeof e.time!=='string'||new Date(e.time).toISOString()!==e.time||!['Pending','Resolved','Reverted'].includes(e.state)||!Array.isArray(e.after)||e.after.some(t=>!tags.includes(t))||uniq(e.after).length!==e.after.length||JSON.stringify(e.before)!==JSON.stringify(known.get(e.id)??initial(r)))throw Error()
+ known.set(e.id,e.after)
+ let {id,role,action,reason,time,state,before,after}=e
+ return {id,role,action,reason,time,state,before,after}
+ })
+}
+const pack=()=>({schema:key,events:log})
+try{log=validate(JSON.parse(localStorage.getItem(key)||JSON.stringify(pack())));localStorage.setItem(key,JSON.stringify(pack()))}catch{storeOK=false}
+function save(){try{if(storeOK)localStorage.setItem(key,JSON.stringify(pack()))}catch{storeOK=false}}
+function go(i){tab=i;$('nav').innerHTML=tabs.map((t,j)=>btn(t,'go('+j+')',j===i?'on':'')).join('');$('notice').textContent=storeOK?'':'Session only. Export your log before closing.';$('main').innerHTML=[map,explore,compare,register,methods,builder,coding,proposed][i]();if(i===1)filter();window.scrollTo(0,0)}
+function counts(rows){return tags.map(t=>({t,n:rows.filter(r=>current(r).includes(t)).length,values:regions.map(g=>rows.filter(r=>r.region===g&&current(r).includes(t)).length)}))}
+const note='<p class="warn">English editorial notes summarise indexed snippets. The originals may be translations. Follow each wiki link to check the source. No verified full texts or speaker approvals. This topic-selected sample cannot establish public priorities.</p>'
+function map(){
+ let un=sample.filter(r=>!current(r).length),rare=sample.filter(r=>current(r).some(t=>sample.filter(a=>current(a).includes(t)).length===1)||sample.filter(a=>a.language===r.language).length===1)
+ return '<aside><small>SHARED PRIORITY MAP &nbsp; / &nbsp; INDONESIA</small><h1>Who can challenge a label?</h1><p>Can a young contributor challenge a theme before a jury turns it into a recommendation? Compare a shortage of bins with a request for government action.</p>'+btn('Compare three cases','chosen=[4,5,16];go(2)')+' '+btn('Challenge case #16','inspect(16)')+'</aside><div class="row">'+[data.length+' source links',sample.length+' indexed snippets',regions.length+' wikis',data.length-sample.length+' excluded', '0 verified proposals'].map(t=>'<b>'+t+'</b> &nbsp; ').join('')+'</div>'+baselineCard()+note+'<article><h2>Where do terms overlap?</h2>Choose a count to see the text behind it. Counts include local label previews, even pending changes. Regional columns refer to wikis, never author residence.<table><thead><tr><th>Theme</th>'+regions.map(g=>'<th>'+g+'</th>').join('')+'<th>All</th></tr></thead><tbody>'+counts(sample).map(({t,n,values},i)=>'<tr><th>'+t+'</th>'+[...values,n].map((v,j)=>'<td>'+(v?btn(v,'drill('+i+','+j+')',v>=3?'on':'lime'):'–')+'</td>').join('')+'</tr>').join('')+'</tbody></table><p>'+btn('Unclassified · '+un.length,'drill(-1,99)')+' '+btn('All source records','go(1)')+'</p></article><h2>Easy to overlook</h2><p>Shown when a label or a provisional language occurs once in this sample. Rarity tells us where to check coverage.</p><div class="grid">'+rare.map(r=>card(r,false)).join('')+'</div>'
+}
+function drill(i,j){go(1);$('theme').value=tags[i]||'Unclassified';$('region').selectedIndex=regions[j]?j+1:0;$('quality').selectedIndex=1;filter()}
+function source(r){return '<small>#'+r.id+' · '+r.region+' · '+r.language+' · '+r.level+'</small><h3>'+esc(r.caption)+'</h3>'+(r.level==='D'?'<p><small>EDITORIAL NOTE · ENGLISH</small><br>'+esc(r.note)+'</p>':'<p>Excluded. Page could not be matched again.</p>')+'<a href="'+esc(r.url)+'" target="_blank" rel="noreferrer">View wiki source</a>'}
+function card(r,select=true){return '<article>'+source(r)+(r.level==='F'?'':'<p>'+chips(current(r))+'</p><small>'+active(r)+'</small><div class="row">'+btn('Inspect & review','inspect('+r.id+')')+(select?btn(chosen.includes(r.id)?'Remove #'+r.id:'Compare +','toggle('+r.id+')'):'')+'</div>')+'</article>'}
+function explore(){return '<h2>Source register</h2>All notes are English paraphrases. Language refers to the indexed snippet, not the author. D is an indexed lead. F is excluded.<div class="row"><input id="query" placeholder="Search notes or titles" aria-label="Search" oninput="filter()">'+[['region','All wikis',...regions],['language','All languages',...uniq(data.map(r=>r.language))],['quality','All levels','D','F'],['theme','All themes',...tags,'Unclassified'],['status','Any status','Unreviewed','Pending','Resolved','Reverted']].map(([id,...a])=>'<select aria-label="'+id+'" id="'+id+'" onchange="filter()">'+opt(a)+'</select>').join('')+btn('Clear filters','go(1)')+'</div><div class="row" id="tray"></div><div class="grid" id="list"></div>'}
+function filter(){
+ let v=data.filter(r=>[r.note,r.caption,r.url].join(' ').toLowerCase().includes($('query').value.toLowerCase())&&['region','language','quality','status'].every(k=>!$(k).selectedIndex||$(k).value===({quality:r.level,status:active(r)}[k]||r[k]))&&(!$('theme').selectedIndex||r.level==='D'&&($('theme').value==='Unclassified'?!current(r).length:current(r).includes($('theme').value))))
+ $('tray').innerHTML=v.length+' results · '+btn('Compare '+chosen.length+' / 4','go(2)','on')+btn('Clear selection','chosen=[];filter()')
+ $('list').innerHTML=v.map(r=>card(r)).join('')||'No records. Try clearing filters.'
+}
+function toggle(id){if(chosen.includes(id))chosen=chosen.filter(i=>i!==id);else if(chosen.length<4)chosen.push(id);else return alert('Remove a selection first.');if(tab===1)filter();else go(2)}
+function details(r){return ['problem','response','party','population','context'].map((k,i)=>'<p><b>'+['Problem','Proposed response','Responsible actor','Affected group','Local context'][i]+'</b><br>'+(r[k]?esc(r[k]):'Unclear from the indexed fragment')+'</p>').join('')+'<hr><b>Ask the contributor</b><br>'+esc(r.question)}
+function compare(){
+ let a=chosen.map(get),shared=tags.filter(t=>a.every(r=>current(r).includes(t)))
+ return '<h2>Compare editorial notes</h2>'+btn('Choose 2–4 in Explore','go(1)')+' '+btn('Start over','chosen=[];go(1)')+(a.length<2?'<p>Select at least two notes. Currently selected '+chosen.join(', ')+'</p>':note+'<article><b>Labels shared by all</b> '+(chips(shared.length?shared:['None']))+'<p>'+a.filter(r=>r.response).length+' of '+a.length+' contain a possible response in our provisional reading. Compare the other labels and actors below. A missing response may appear elsewhere on the source page.</p><b>Ask the jury</b> · Which actions could share an owner? What would make them incompatible? These notes cannot establish agreement or contradiction.</article><div class="grid">'+a.map(r=>'<article>'+source(r)+'<p>Other labels '+chips(current(r).filter(t=>!shared.includes(t)).length?current(r).filter(t=>!shared.includes(t)):['None'])+'</p><small>'+active(r)+' · Provisional reading</small>'+details(r)+'<p>'+btn('Review','inspect('+r.id+')')+' '+btn('Remove','toggle('+r.id+')')+'</p></article>').join('')+'</div>'+btn('Print comparison','window.print()'))}
+function inspect(id){let r=get(id),m=$('modal')
+ m.innerHTML=btn('Close','document.querySelector("dialog").close()')+source(r)+'<p>Earlier first-match baseline · '+r.baseline+'</p><b>Frozen keyword matches</b> '+chips(r.matches.map(h=>h.join(' ← ')))+'<details><summary>Provisional reading and open question</summary>'+details(r)+'</details><h3>Review this reading</h3>Role simulation only. Pending labels change your local preview. Explain any disagreement in your own language. No names.<form id="review"><p><label>Role <select id="role">'+opt(roles)+'</select></label> <label>Decision <select id="decision">'+opt(actions)+'</select></label></p>'+tags.map(t=>'<label><input type="checkbox" value="'+t+'" '+(current(r).includes(t)?'checked':'')+'>'+t+' </label>').join(' ')+'<p><label>Reason or new term<textarea maxlength="500" required id="reason"></textarea></label></p><label><input type="checkbox" id="resolve"> Mark resolved in this simulation</label><p><button class="on">Save review</button></p></form>'+trail(id)
+ $('review').onsubmit=e=>{e.preventDefault();let reason=$('reason').value.trim(),after=Array.from(m.querySelectorAll('input[value]:checked'),x=>x.value),action=$('decision').value
+ if(!reason)return alert('Give a reason.')
+ if(action==='Agree'&&String(after)!==String(current(r)))return alert('Select a correction decision for changed labels.')
+ if(action==='Insufficient evidence')after=[]
+ log.push({id,role:$('role').value,action,reason,time:new Date().toISOString(),before:current(r),after,state:$('resolve').checked?'Resolved':'Pending'});save();m.close();if(tab===1)filter();else go(tab)}
+ m.showModal();m.scrollTop=0
+}
+function trail(id){return historyFor(id).map(e=>'<p><small>'+esc(e.time)+' · '+e.role+' · '+e.state+'</small><br><b>'+e.action+'</b> · '+esc(e.reason)+'<br>'+chips(e.before)+' → '+chips(e.after)+'</p>').join('')}
+function undo(id){let e=last(get(id));log.push({id,role:'Observer',action:'Undo',reason:'Revert previous label change',before:e.after,after:e.before,time:new Date().toISOString(),state:'Reverted'});save();go(3)}
+function register(){let ids=uniq(log.map(e=>e.id));return '<h2>Review & disagreement log</h2><p>'+log.length+' events · '+ids.filter(id=>active(get(id))==='Pending').length+' pending records. Each event keeps the earlier labels. Reverting adds a new event. A resolved flag records a simulated decision only.</p><div class="row">'+btn('Export JSON','download()')+'<label>Restore JSON <input type="file" accept=".json" onchange="restore(this)"></label>'+btn('Reset local log','resetLog()')+'</div>'+ (ids.map(id=>'<article><b>#'+id+' '+get(id).caption+'</b> · '+active(get(id))+trail(id)+btn('Review again','inspect('+id+')')+' '+btn('Undo last change','undo('+id+')')+'</article>').join('')||'<article>Start by checking whether “facilities” captures the writer’s concern. '+btn('Review #16','inspect(16)')+'</article>')}
+function resetLog(){if(confirm('Erase the local history? Export first to keep a copy.')){log=[];save();go(3)}}
+function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(pack(),null,2)],{type:'application/json'}));a.download='suara-log.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+async function restore(x){try{if(!x.files.length)return;if(x.files[0].size>5000000)throw Error();let a=validate(JSON.parse(await x.files[0].text()));if(confirm('Replace current log with '+a.length+' events?')){log=a;save();go(3)}}catch{alert('Invalid or incompatible log. No changes made.')}}
+function methods(){return '<h2>How to read the evidence</h2><article><p>'+plan.ai+'</p><p>This release contains links, English editorial notes and frozen keyword matches. It omits the original snippets. Only the practice input below runs the rules on new text. MPL 2.0 is proposed for code. Confirm the final software license and any excerpt reuse rights with the owner, host and relevant rights holders before redistribution.</p><p>The regional Wikithon and MiniWikithon search used topics and titles. #8 could not be matched again. Search results can change. Page revisions, original language, translation provenance and reuse permissions remain unknown. No youth names are collected.</p><p>'+uniq(sample.map(r=>r.language)).map(l=>l+' · '+sample.filter(r=>r.language===l).length).join(' / ')+'</p>#18 has a Makassarese heading but the displayed words resemble Indonesian. A speaker should check it. #7 and #20 require local review. No automated translation.</article><article><h3>Evidence ladder</h3>A · Full text with speaker review<br>B · Full text awaiting review<br>C · Directly checked passage<br>D · Indexed snippet for demonstration<br>E · Title only<br>F · Unconfirmed source, excluded<p>Only A would support the main analysis. The verified set is empty.</p></article><article><h3>What changed in the rules?</h3>On the same '+sample.length+' fragments, the prior first-match rule labelled '+sample.filter(r=>r.baseline!=='Unmatched').length+'. The revised rules labelled '+sample.filter(r=>initial(r).length).length+' and assigned multiple themes to '+sample.filter(r=>initial(r).length>1).length+'. These are coverage counts. Terms were chosen after reading the sample. Accuracy requires independent coding on new material.<p>Try an invented sentence. Matching uses whole tokens, ignores case and keeps every match. No text is transmitted.</p><input aria-label="Test sentence" value="pilah sampah di school" oninput="testText(this.value)"><p id="hits">'+chips(classify('pilah sampah di school').map(h=>h.join(' ← ')))+'</p><details><summary>Term register</summary>'+Object.entries(rules).map(([t,w])=>'<p><b>'+t+'</b> · '+w.join(', ')+'</p>').join('')+'</details></article><article><h3>Errors to inspect</h3>#10 mentions violence. School context alone cannot tell us whether a remedy was proposed. #16 matches sorting and facilities even though the writer describes a shortage. #7 relies on a tentative interpretation of luu. Neither a keyword nor a reviewer count establishes a mandate.<p>Before use, ask two speakers to code separately, preserve both accounts and let the contributor challenge the summary. The local preview cannot authenticate roles or establish community consent.</p></article>'}
+function testText(s){$('hits').innerHTML=chips(classify(s).map(h=>h.join(' ← ')))}
+function builder(){return '<aside><small>RESEARCH & INSIGHTS / INDONESIA</small><h1>Ika Fatia Rahma</h1><p>How can a jury compare requests without losing the distinction between a need and a proposed action?</p></aside>'+$('cases').innerHTML+'<article><h3>Who did what?</h3>Ika selected BASAibu, requested source-based evidence and supplied the revision plan. '+plan.ai+' Independent review by Ika and local speakers remains outstanding. No interviews for SUARA, adoption, host partnership or live MediaWiki integration are claimed.</article><article><h3>What would change after a pilot?</h3>Ask young contributors to reject, edit or withhold a paraphrase. Compare jury decisions with and without the source passages. If the tool hides an objection, stop publication and revise the review process with the contributors.</article>'}
+
+// The proposed study and the offline rehearsal are distinct.
+const langList=uniq(sample.map(r=>r.language)), choices=['Problem only','Response only','Both','Neither is clear']
+const baseRows=tags.map(tag=>({tag,n:sample.filter(r=>initial(r).includes(tag)).length,by:regions.map(region=>sample.filter(r=>r.region===region&&initial(r).includes(tag)).length)}))
+const cross=baseRows.filter(r=>r.by.every(x=>x>0)), tally=langList.map(language=>({language,n:sample.filter(r=>r.language===language).length}))
+const totalTarget=plan.perLanguage*plan.languages.length
+function baselineCard(){
+ return '<article><small>SOURCE REGISTER · LOCKED BEFORE LOCAL REVIEW</small><h3>'+cross.map(r=>r.tag+' ('+r.n+')').join(' and ')+' appear in all three wikis.</h3><p>'+tags.length+' possible labels. '+sample.filter(r=>initial(r).length>1).length+' of '+sample.length+' snippets match multiple labels. Education can refer to a setting. Waste can refer to a material. Neither tells a jury which action the writer supports.</p><p>'+tally.map(t=>t.language+' '+t.n).join(' · ')+'</p><small>Language counts describe the 19 indexed snippets, which may be translations. Original contributor languages are unverified. The excluded record has unknown language.</small><p><b>20 links · IDs 1–20</b> · Bali 7, Sulsel 7, Kalimantan 6. Excluding Bali #8 leaves 6, 7 and 6 for analysis.</p><p><b>Proposed pilot</b> · Two speakers per language would independently review 30 Balinese and 30 Banjar full entries. No speaker validation or BASAibu user trials yet.</p><p>'+btn('Try independent coding','go(6)','on')+' '+btn('See pilot & budget','go(7)')+'</p></article>'
+}
+function proposed(){
+ return '<aside><small>PROPOSED PILOT · SUBJECT TO HOST AND PARTICIPANT APPROVAL</small><h1>Who can correct a reading?</h1><p>A jury member may read a shortage as a request to buy bins. The writer should be able to challenge that inference before a group of proposals reaches a policy meeting.</p>'+btn('Inspect case #16','inspect(16)')+'</aside>'+
+ '<article><h2>First use and return visit</h2><p><b>First user</b> · A Wikithon jury member comparing two submissions ahead of deliberation. Observe how they find the passage behind each claim today. The host has yet to confirm this workflow.</p><p><b>First visit</b> · Compare a stated problem with a proposed response. Mark unsupported inferences and send the wording back to its contributor through an agreed channel.</p><p><b>Return visit</b> · Before the next meeting, reopen contested groupings and inspect what changed. Let contributors correct or withhold an interpretation. Keep unresolved readings out of shared recommendations.</p><small>Today the review log is local. Sending a correction, verifying roles and sharing a decision would require the host’s participation.</small></article>'+
+ '<article><h2>What would count as progress?</h2><p><b>1 · Independent review.</b> Aim for '+totalTarget+' new, consented full entries, '+plan.perLanguage+' in each language, '+plan.languages.join(' and ')+'. Two paid speakers of each language would independently label the same entries before seeing suggestions. Report completed pairs against the target and mismatches divided by completed pairs per language. Preserve both readings.</p><p><b>2 · Better jury decisions.</b> On comparable tasks, count unsupported actions per ten proposed actions in jury notes. Compare the existing workflow with SUARA, alternate their order and check against contributor readings. Aim for fewer unsupported actions without hiding disputed proposals. Publish the denominators and unresolved cases. No baseline has been measured.</p></article>'+
+ '<article><h2>Twelve months with the host</h2><p><b>01–03</b> · Observe jury work. Confirm priorities, language availability, permissions, safeguarding and a baseline with youth and staff.</p><p><b>04–06</b> · With administrator approval, test a read-only MediaWiki connection in a sandbox. Pair each passage with its revision. If access is unavailable, use a permitted export. A later extension would require a maintenance commitment. Before access, agree endpoints, namespaces, rate limits, permissions and removal procedures. Purge withdrawn records. No live connection exists today.</p><p><b>07–09</b> · Run paired coding and compare jury tasks. Return disputes to contributors for correction, deferral or withdrawal.</p><p><b>10–12</b> · Document setup, dictionary changes, removal and rollback. Train a host-designated wiki administrator and a language facilitator. Ask them to run a new review cycle without fellow support before handover. Agree the software license with the owner and host. Clear excerpt reuse with rights holders separately. Release approved code and reusable teaching examples.</p></article>'+
+ '<article><h2>Proposed project expenses</h2><table><thead><tr><th>Use</th><th>USD</th></tr></thead><tbody>'+plan.budget.map(([n,v])=>'<tr><th>'+n+'</th><td>'+v.toLocaleString('en-US')+'</td></tr>').join('')+'<tr><th>Total</th><td><b>'+plan.budget.reduce((s,r)=>s+r[1],0).toLocaleString('en-US')+'</b></td></tr></tbody></table><p>The USD 75,000 personal stipend is separate. Rates and funding for maintenance after month 12 are unconfirmed.</p></article>'
+}
+let pairState={A:{},B:{}},reader='A',pid=16
+function pairStats(book){
+ return langList.map(language=>{
+  const ids=sample.filter(r=>r.language===language&&book.A[r.id]&&book.B[r.id]).map(r=>r.id)
+  return {language,ids,diff:ids.filter(i=>book.A[i]!==book.B[i])}
+ })
+}
+function coding(){
+ let r=get(pid)
+ return '<h2>Compare two readings</h2><p class="warn">Practice on English editorial notes only. Groups refer to the language of the underlying indexed snippet. On one device, take turns as A and B before revealing results. Independent choices are hidden here until revealed. No identities are checked. Refresh clears this exercise. The main review log is separate.</p><article><div class="row"><label>Reader <select id="reader" onchange="reader=this.value;go(6)">'+['A','B'].map(a=>'<option '+(a===reader?'selected':'')+'>'+a+'</option>').join('')+'</select></label><label>Case <select id="pick" onchange="pid=Number(this.value);go(6)">'+sample.map(x=>'<option value="'+x.id+'" '+(x.id===pid?'selected':'')+'>#'+x.id+' · '+x.language+'</option>').join('')+'</select></label></div><blockquote>'+esc(r.note)+'</blockquote><p>What does the note explicitly state? Treat a shortage as a problem. Only mark a response if the text describes an action.</p><div class="row">'+choices.map((v,i)=>btn(v,'recordPair('+i+')',pairState[reader][pid]===v?'on':'')).join('')+'</div><p role="status">'+(pairState[reader][pid]?'Saved for reader '+reader+'. '+(pairState.A[pid]&&pairState.B[pid]?'Both readings recorded.':'Pass to the other reader.'):'Choose a reading.')+'</p>'+btn('Switch reader','reader=reader===\'A\'?\'B\':\'A\';go(6)')+' '+btn('Reveal paired results','showPairs()','lime')+' '+btn('Clear exercise','clearPairs()')+'</article><div id="pairs" aria-live="polite"></div>'
+}
+function recordPair(i){pairState[reader][pid]=choices[i];go(6)}
+function clearPairs(){if(confirm('Clear practice readings for all cases?')){pairState={A:{},B:{}};reader='A';go(6)}}
+function showPairs(){
+ let a=pairStats(pairState)
+ $('pairs').innerHTML='<article><h3>Practice disagreements</h3><p>Only completed pairs count. A disagreement means two different choices. It does not identify which reader is right.</p><table><tr><th>Indexed language</th><th>Pairs</th><th>Different / paired</th></tr>'+a.map(t=>'<tr><th>'+t.language+'</th><td>'+t.ids.length+'</td><td>'+(t.ids.length?t.diff.length+' / '+t.ids.length:'—')+'</td></tr>').join('')+'</table>'+a.flatMap(t=>t.ids).map(i=>'<p><b>#'+i+'</b> · A chose '+pairState.A[i]+' · B chose '+pairState.B[i]+' '+btn('See source','inspect('+i+')')+'</p>').join('')+'<p>Ask the writer which wording they would keep. Leave unresolved interpretations open.</p></article>'
+}
+
+go(0)
+</script></html>
